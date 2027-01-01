@@ -159,8 +159,24 @@ const MARQUEE_SVG_ICONS = {
 
 const applyPressLogos = (cfg) => {
   const track = document.querySelector(".marquee-track");
-  if (track && Array.isArray(cfg?.marquee?.logos) && cfg.marquee.logos.length) {
-    const groupHtml = cfg.marquee.logos
+  const customFloats = Array.isArray(cfg?.imprensa?.floatingLogos)
+    ? cfg.imprensa.floatingLogos.filter((fl) => fl.image)
+    : [];
+  const hasCustomMarquee =
+    Array.isArray(cfg?.marquee?.logos) && cfg.marquee.logos.some((l) => l.image);
+
+  const marqueeSource =
+    !hasCustomMarquee && customFloats.length
+      ? customFloats.map((fl, i) => ({
+          id: fl.id || `auto-mq-${i}`,
+          name: fl.label || `Imprensa ${i + 1}`,
+          iconType: fl.iconType || "wordmark",
+          image: fl.image
+        }))
+      : cfg?.marquee?.logos || [];
+
+  if (track && marqueeSource.length) {
+    const groupHtml = marqueeSource
       .map((l) => {
         const inner = l.image
           ? `<img src="${escapeHtml(l.image)}" alt="${escapeHtml(l.name)}" class="press-logo-img" />`
@@ -173,7 +189,8 @@ const applyPressLogos = (cfg) => {
 
   const floatLayer = document.querySelector("#imprensa .press-floating-layer");
   if (floatLayer && Array.isArray(cfg?.imprensa?.floatingLogos)) {
-    floatLayer.innerHTML = cfg.imprensa.floatingLogos
+    const visibleFloats = customFloats.length ? customFloats : cfg.imprensa.floatingLogos;
+    floatLayer.innerHTML = visibleFloats
       .map((fl, idx) => {
         const posClass = `float-pos-${(idx % 8) + 1}`;
         if (fl.image) {
