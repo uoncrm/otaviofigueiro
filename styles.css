@@ -674,6 +674,26 @@ img {
   color: rgba(244, 241, 234, 0.94);
 }
 
+.press-logo-img {
+  height: 30px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+  opacity: 0.72;
+  transition: opacity 0.3s ease;
+}
+
+.press-logo:hover .press-logo-img {
+  opacity: 0.98;
+}
+
+.float-badge-img {
+  height: 22px;
+  width: auto;
+  max-width: 110px;
+  object-fit: contain;
+}
+
 @keyframes press-marquee-left {
   0% {
     transform: translateX(0);
