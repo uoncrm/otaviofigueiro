@@ -818,6 +818,7 @@ img {
   height: 100%;
   object-fit: cover;
   display: block;
+  border-radius: 22px;
 }
 
 .bio-grid {
@@ -832,8 +833,27 @@ img {
   aspect-ratio: 4 / 5;
   width: 100%;
   background-color: #f6f4ef;
-  border: 1px solid rgba(22, 21, 19, 0.14);
+  border: 1px solid rgba(22, 21, 19, 0.12);
+  border-radius: 22px;
+  overflow: hidden;
   padding: 16px;
+  box-shadow: 0 24px 54px rgba(22, 21, 19, 0.15);
+  animation: bio-photo-float 6.5s ease-in-out infinite;
+}
+
+@keyframes bio-photo-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bio-media-slot {
+    animation: none;
+  }
 }
 
 .bio-slot-inner {
