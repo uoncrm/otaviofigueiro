@@ -295,10 +295,10 @@ const renderFloatingLogos = () => {
           <div class="image-preview" style="height:96px;" data-fl-prev="${idx}"></div>
           <div class="upload-controls">
             <label class="btn-outline-gold btn-sm">
-              Enviar Logo (PNG/WEBP)
-              <input type="file" accept="image/*" hidden data-fl-up="${idx}" />
+              Enviar Logo (PNG)
+              <input type="file" accept="image/png,.png" hidden data-fl-up="${idx}" />
             </label>
-            <button type="button" class="btn-ghost-danger btn-sm" data-fl-clr="${idx}">Usar Ícone Padrão</button>
+            <button type="button" class="btn-ghost-danger btn-sm" data-fl-clr="${idx}">Limpar</button>
           </div>
         </div>
         <div class="stack-list">
@@ -363,10 +363,10 @@ const renderMarqueeLogos = () => {
           <div class="image-preview" style="height:96px;" data-mq-prev="${idx}"></div>
           <div class="upload-controls">
             <label class="btn-outline-gold btn-sm">
-              Enviar Logo (PNG/WEBP)
-              <input type="file" accept="image/*" hidden data-mq-up="${idx}" />
+              Enviar Logo (PNG)
+              <input type="file" accept="image/png,.png" hidden data-mq-up="${idx}" />
             </label>
-            <button type="button" class="btn-ghost-danger btn-sm" data-mq-clr="${idx}">Usar Padrão</button>
+            <button type="button" class="btn-ghost-danger btn-sm" data-mq-clr="${idx}">Limpar</button>
           </div>
         </div>
         <div class="stack-list">
