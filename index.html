@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Otávio Figueiró Advogados | Direito de Família</title>
+  <title>Otávio Figueiró Advogados — Direito de Família</title>
   <meta
     name="description"
     content="Atuação especializada em Direito de Família, com orientação jurídica em divórcios, pensão alimentícia, guarda dos filhos e partilha de bens."
@@ -11,29 +11,34 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Navegação -->
+  <!-- Barra sutil de progresso de leitura -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Navegação Minimalista -->
   <header class="site-header" id="siteHeader">
-    <div class="container header-inner">
+    <div class="header-shell">
       <a href="#inicio" class="brand" aria-label="Otávio Figueiró Advogados">
-        <span class="brand-monogram">OF</span>
-        <span class="brand-text">
+        <span class="brand-mark" aria-hidden="true">
+          <span>OF</span>
+        </span>
+        <span class="brand-lockup">
           <span class="brand-name">Otávio Figueiró</span>
           <span class="brand-sub">Advogados</span>
         </span>
       </a>
 
       <nav class="nav" id="mainNav" aria-label="Navegação principal">
-        <a href="#inicio">Início</a>
         <a href="#atuacao">Atuação</a>
+        <a href="#dr-otavio">Dr. Otávio</a>
+        <a href="#imprensa">Imprensa</a>
         <a href="#atendimento">Atendimento</a>
-        <a href="#sobre">O Escritório</a>
-        <a href="#contato" class="nav-cta">Agendar Consulta</a>
+        <a href="#contato" class="nav-link-accent">Consulta Reservada</a>
       </nav>
 
       <button
@@ -46,300 +51,817 @@
       >
         <span></span>
         <span></span>
-        <span></span>
       </button>
     </div>
   </header>
 
   <main>
-    <!-- Banner Inicial (Hero) -->
+    <!-- 01. Hero Editorial Full-Bleed -->
     <section class="hero" id="inicio">
-      <div class="hero-media" aria-hidden="true">
-        <img
-          src="assets/hero-banner.webp"
-          alt="Otávio Figueiró Advogados"
-          class="hero-img"
-        />
-        <div class="hero-scrim"></div>
+      <div class="hero-backdrop" aria-hidden="true">
+        <picture class="hero-picture">
+          <source media="(max-width: 768px)" srcset="assets/hero-banner-mobile.webp" />
+          <img
+            src="assets/hero-banner.webp"
+            alt="Otávio Figueiró Advogados"
+            class="hero-img"
+          />
+        </picture>
+        <div class="hero-overlay"></div>
+        <!-- Moldura arquitetônica ecoando as linhas douradas do banner -->
+        <div class="hero-rail hero-rail-left"></div>
+        <div class="hero-rail hero-rail-right"></div>
       </div>
 
-      <div class="container hero-container">
-        <div class="hero-content">
-          <div class="eyebrow">
-            <span class="eyebrow-line"></span>
-            <span>Direito de Família</span>
-          </div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="kicker hero-anim-kicker">
+            <span class="kicker-rule"></span>
+            <span>Direito de Família &nbsp;·&nbsp; Atuação Especializada</span>
+          </p>
 
           <h1 class="hero-title">
-            Proteja sua família.<br />
-            Preserve seus direitos.<br />
-            <span class="gold-text">Recomece com segurança.</span>
+            <span class="hero-line-mask"><span class="hero-line hero-line-1">Proteja sua família.</span></span>
+            <span class="hero-line-mask"><span class="hero-line hero-line-2">Preserve seus direitos.</span></span>
+            <span class="hero-line-mask"><span class="hero-line hero-line-3"><em>Recomece com segurança.</em></span></span>
           </h1>
 
-          <p class="hero-subtitle">
+          <p class="hero-lead hero-anim-lead">
             Atuação especializada em Direito de Família, com orientação jurídica em
             divórcios, pensão alimentícia, guarda dos filhos e partilha de bens.
           </p>
 
-          <div class="hero-actions">
-            <a href="#contato" class="btn btn-primary">
-              Solicitar Orientação Jurídica
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14"></path>
-                <path d="m12 5 7 7-7 7"></path>
-              </svg>
+          <div class="hero-actions hero-anim-actions">
+            <a href="#contato" class="btn-whatsapp-hero">
+              <span>Falar com um advogado</span>
+              <span class="btn-wa-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.14c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.17c-.25-.12-1.47-.73-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.98-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.76-1.85-.2-.48-.41-.41-.56-.42h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29z" />
+                </svg>
+              </span>
             </a>
-            <a href="#atuacao" class="btn btn-ghost">Áreas de Atuação</a>
+            <a href="#atuacao" class="link-underlined">Explorar áreas de atuação</a>
           </div>
         </div>
       </div>
 
-      <div class="hero-bottom-bar">
-        <div class="container hero-pillars">
-          <div class="pillar">
-            <span class="pillar-dot"></span>
-            <span>Atendimento sigiloso e humanizado</span>
+      <div class="hero-footer">
+        <div class="hero-footer-inner">
+          <span class="hero-meta">Sigilo Absoluto &nbsp;/&nbsp; Estratégia Individualizada &nbsp;/&nbsp; Atuação Judicial e Extrajudicial</span>
+          <a href="#atuacao" class="scroll-cue" aria-label="Rolar para o conteúdo">
+            <span class="scroll-cue-label">Deslizar</span>
+            <span class="scroll-cue-line"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa de Repercussão na Imprensa -->
+    <section class="press-marquee-band" aria-label="Repercussão na grande imprensa nacional">
+      <div class="container press-header">
+        <p class="press-title">
+          Referência jurídica e atuação com repercussão na grande imprensa nacional
+        </p>
+      </div>
+
+      <div class="marquee-viewport">
+        <div class="marquee-track">
+          <!-- Conjunto 1 -->
+          <div class="marquee-group">
+            <!-- Record News -->
+            <div class="press-logo" aria-label="Record News">
+              <svg viewBox="0 0 185 44" height="30" fill="currentColor" aria-hidden="true">
+                <circle cx="22" cy="22" r="17" fill="none" stroke="currentColor" stroke-width="2.2" />
+                <path d="M9 17c7-6 18-7 27-2-6-1-16 1-24 8z" />
+                <path d="M7 25c8-6 20-7 29-1-8-1-18 2-26 9z" opacity="0.7" />
+                <rect x="46" y="13" width="17" height="17" rx="1.5" />
+                <rect x="66" y="13" width="17" height="17" rx="1.5" />
+                <rect x="86" y="13" width="17" height="17" rx="1.5" />
+                <rect x="106" y="13" width="17" height="17" rx="1.5" />
+                <text x="54.5" y="25.5" text-anchor="middle" font-family="Exo 2, sans-serif" font-size="11" font-weight="700" fill="#070707">N</text>
+                <text x="74.5" y="25.5" text-anchor="middle" font-family="Exo 2, sans-serif" font-size="11" font-weight="700" fill="#070707">E</text>
+                <text x="94.5" y="25.5" text-anchor="middle" font-family="Exo 2, sans-serif" font-size="11" font-weight="700" fill="#070707">W</text>
+                <text x="114.5" y="25.5" text-anchor="middle" font-family="Exo 2, sans-serif" font-size="11" font-weight="700" fill="#070707">S</text>
+              </svg>
+            </div>
+
+            <!-- Band -->
+            <div class="press-logo" aria-label="Band">
+              <svg viewBox="0 0 88 44" height="30" fill="currentColor" aria-hidden="true">
+                <path d="M6 22C16 9 30 6 44 6s28 3 38 16c-10 13-24 16-38 16S16 35 6 22zm38 10a10 10 0 1 0 0-20 10 10 0 0 0 0 20z" fill-rule="evenodd" />
+                <circle cx="44" cy="22" r="5.5" />
+              </svg>
+            </div>
+
+            <!-- CBN -->
+            <div class="press-logo" aria-label="CBN">
+              <svg viewBox="0 0 120 44" height="30" fill="currentColor" aria-hidden="true">
+                <text x="60" y="33" text-anchor="middle" font-family="Exo 2, Arial, sans-serif" font-size="31" font-weight="800" font-style="italic" letter-spacing="1">CBN</text>
+              </svg>
+            </div>
+
+            <!-- R7 -->
+            <div class="press-logo" aria-label="R7">
+              <svg viewBox="0 0 56 48" height="32" fill="currentColor" aria-hidden="true">
+                <path d="M12 6h32a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H20l-10 7v-7a8 8 0 0 1-6-7.7V14a8 8 0 0 1 8-8z" />
+                <text x="28" y="30" text-anchor="middle" font-family="Exo 2, Arial, sans-serif" font-size="20" font-weight="800" fill="#070707">R7</text>
+              </svg>
+            </div>
+
+            <!-- Metrópoles -->
+            <div class="press-logo" aria-label="Metrópoles">
+              <svg viewBox="0 0 218 44" height="28" fill="currentColor" aria-hidden="true">
+                <rect x="4" y="8" width="6" height="28" />
+                <rect x="15" y="8" width="6" height="28" />
+                <rect x="26" y="8" width="6" height="28" />
+                <rect x="4" y="8" width="28" height="5.5" />
+                <text x="41" y="32" font-family="Exo 2, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="2.2">ETRÓPOLES</text>
+              </svg>
+            </div>
+
+            <!-- Globo -->
+            <div class="press-logo" aria-label="Globo">
+              <svg viewBox="0 0 48 48" height="32" fill="currentColor" aria-hidden="true">
+                <circle cx="24" cy="24" r="20" />
+                <rect x="11" y="14" width="26" height="20" rx="5" fill="#070707" />
+                <circle cx="24" cy="24" r="6.2" fill="currentColor" />
+              </svg>
+            </div>
           </div>
-          <div class="pillar">
-            <span class="pillar-dot"></span>
-            <span>Estratégia jurídica personalizada</span>
-          </div>
-          <div class="pillar">
-            <span class="pillar-dot"></span>
-            <span>Atuação judicial e extrajudicial</span>
+
+          <!-- Conjunto 2 (duplicado para loop contínuo perfeito) -->
+          <div class="marquee-group" aria-hidden="true">
+            <!-- Record News -->
+            <div class="press-logo">
+              <svg viewBox="0 0 185 44" height="30" fill="currentColor">
+                <circle cx="22" cy="22" r="17" fill="none" stroke="currentColor" stroke-width="2.2" />
+                <path d="M9 17c7-6 18-7 27-2-6-1-16 1-24 8z" />
+                <path d="M7 25c8-6 20-7 29-1-8-1-18 2-26 9z" opacity="0.7" />
+                <rect x="46" y="13" width="17" height="17" rx="1.5" />
+                <rect x="66" y="13" width="17" height="17" rx="1.5" />
+                <rect x="86" y="13" width="17" height="17" rx="1.5" />
+                <rect x="106" y="13" width="17" height="17" rx="1.5" />
+                <text x="54.5" y="25.5" text-anchor="middle" font-family="Exo 2, sans-serif" font-size="11" font-weight="700" fill="#070707">N</text>
+                <text x="74.5" y="25.5" text-anchor="middle" font-family="Exo 2, sans-serif" font-size="11" font-weight="700" fill="#070707">E</text>
+                <text x="94.5" y="25.5" text-anchor="middle" font-family="Exo 2, sans-serif" font-size="11" font-weight="700" fill="#070707">W</text>
+                <text x="114.5" y="25.5" text-anchor="middle" font-family="Exo 2, sans-serif" font-size="11" font-weight="700" fill="#070707">S</text>
+              </svg>
+            </div>
+
+            <!-- Band -->
+            <div class="press-logo">
+              <svg viewBox="0 0 88 44" height="30" fill="currentColor">
+                <path d="M6 22C16 9 30 6 44 6s28 3 38 16c-10 13-24 16-38 16S16 35 6 22zm38 10a10 10 0 1 0 0-20 10 10 0 0 0 0 20z" fill-rule="evenodd" />
+                <circle cx="44" cy="22" r="5.5" />
+              </svg>
+            </div>
+
+            <!-- CBN -->
+            <div class="press-logo">
+              <svg viewBox="0 0 120 44" height="30" fill="currentColor">
+                <text x="60" y="33" text-anchor="middle" font-family="Exo 2, Arial, sans-serif" font-size="31" font-weight="800" font-style="italic" letter-spacing="1">CBN</text>
+              </svg>
+            </div>
+
+            <!-- R7 -->
+            <div class="press-logo">
+              <svg viewBox="0 0 56 48" height="32" fill="currentColor">
+                <path d="M12 6h32a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H20l-10 7v-7a8 8 0 0 1-6-7.7V14a8 8 0 0 1 8-8z" />
+                <text x="28" y="30" text-anchor="middle" font-family="Exo 2, Arial, sans-serif" font-size="20" font-weight="800" fill="#070707">R7</text>
+              </svg>
+            </div>
+
+            <!-- Metrópoles -->
+            <div class="press-logo">
+              <svg viewBox="0 0 218 44" height="28" fill="currentColor">
+                <rect x="4" y="8" width="6" height="28" />
+                <rect x="15" y="8" width="6" height="28" />
+                <rect x="26" y="8" width="6" height="28" />
+                <rect x="4" y="8" width="28" height="5.5" />
+                <text x="41" y="32" font-family="Exo 2, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="2.2">ETRÓPOLES</text>
+              </svg>
+            </div>
+
+            <!-- Globo -->
+            <div class="press-logo">
+              <svg viewBox="0 0 48 48" height="32" fill="currentColor">
+                <circle cx="24" cy="24" r="20" />
+                <rect x="11" y="14" width="26" height="20" rx="5" fill="#070707" />
+                <circle cx="24" cy="24" r="6.2" fill="currentColor" />
+              </svg>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Áreas de Atuação -->
-    <section class="section section-dark" id="atuacao">
+    <!-- 03. Dossiê Interativo de Demandas Especializadas -->
+    <section class="section dossier" id="atuacao">
       <div class="container">
-        <div class="section-header reveal">
-          <div class="eyebrow">
-            <span class="eyebrow-line"></span>
-            <span>Áreas de Atuação</span>
+        <div class="dossier-header reveal">
+          <div>
+            <p class="kicker">
+              <span class="kicker-rule"></span>
+              <span>Demandas Especializadas</span>
+            </p>
+            <h2 class="display-title">
+              Atuação jurídica estratégica para <em>defender seus direitos e seu patrimônio</em>
+            </h2>
           </div>
-          <h2 class="section-title">
-            Orientação técnica e firme nos momentos mais decisivos
-          </h2>
-          <p class="section-desc">
-            Cada família possui uma história única. Atuamos com rigor jurídico, discrição e
-            clareza para proteger o que realmente importa.
+          <p class="dossier-intro">
+            Cada questão familiar tem particularidades que exigem mais do que
+            conhecimento básico: exigem visão patrimonial apurada, velocidade nas
+            medidas de urgência e pulso firme na negociação. Conheça as principais
+            demandas conduzidas pelo Dr. Otávio Figueiró:
           </p>
         </div>
 
-        <div class="practice-grid">
-          <article class="practice-card reveal">
-            <div class="card-index">01</div>
-            <h3>Divórcios</h3>
-            <p>
-              Condução completa de divórcios consensuais e litigiosos, pela via judicial ou
-              extrajudicial em cartório, buscando segurança jurídica e menor desgaste emocional.
-            </p>
-          </article>
+        <div class="dossier-layout reveal">
+          <!-- Índice lateral selecionável (01 a 05) -->
+          <div class="dossier-tabs" role="tablist" aria-label="Demandas especializadas">
+            <button
+              type="button"
+              class="dossier-tab is-active"
+              role="tab"
+              aria-selected="true"
+              data-area="divorcio"
+            >
+              <span class="tab-roman">01</span>
+              <span class="tab-name">Divórcio Litigioso e Consensual</span>
+              <span class="tab-arrow" aria-hidden="true">→</span>
+            </button>
 
-          <article class="practice-card reveal">
-            <div class="card-index">02</div>
-            <h3>Pensão Alimentícia</h3>
-            <p>
-              Atuação em ações de fixação, revisão, exoneração e execução de alimentos,
-              assegurando o equilíbrio financeiro e a proteção das necessidades envolvidas.
-            </p>
-          </article>
+            <button
+              type="button"
+              class="dossier-tab"
+              role="tab"
+              aria-selected="false"
+              data-area="pensao"
+            >
+              <span class="tab-roman">02</span>
+              <span class="tab-name">Pensão Alimentícia (Fixação, Revisão e Cobrança)</span>
+              <span class="tab-arrow" aria-hidden="true">→</span>
+            </button>
 
-          <article class="practice-card reveal">
-            <div class="card-index">03</div>
-            <h3>Guarda dos Filhos</h3>
-            <p>
-              Orientação estratégica em guarda compartilhada ou unilateral e regulamentação
-              de convivência, sempre priorizando o bem-estar e o melhor interesse dos filhos.
-            </p>
-          </article>
+            <button
+              type="button"
+              class="dossier-tab"
+              role="tab"
+              aria-selected="false"
+              data-area="partilha"
+            >
+              <span class="tab-roman">03</span>
+              <span class="tab-name">Partilha Justa de Bens e Ocultação Patrimonial</span>
+              <span class="tab-arrow" aria-hidden="true">→</span>
+            </button>
 
-          <article class="practice-card reveal">
-            <div class="card-index">04</div>
-            <h3>Partilha de Bens</h3>
-            <p>
-              Análise patrimonial minuciosa na divisão de imóveis, investimentos e
-              participações societárias, respeitando o regime de bens e preservando seu patrimônio.
+            <button
+              type="button"
+              class="dossier-tab"
+              role="tab"
+              aria-selected="false"
+              data-area="guarda"
+            >
+              <span class="tab-roman">04</span>
+              <span class="tab-name">Guarda dos Filhos, Convivência e Alimentos Gravídicos</span>
+              <span class="tab-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button
+              type="button"
+              class="dossier-tab"
+              role="tab"
+              aria-selected="false"
+              data-area="urgencia"
+            >
+              <span class="tab-roman">05</span>
+              <span class="tab-name">Medidas de Urgência e Separação de Corpos</span>
+              <span class="tab-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <!-- Painel do dossiê ativo -->
+          <div class="dossier-panel" role="tabpanel" aria-live="polite">
+            <div class="panel-top">
+              <span class="panel-roman" id="panelRoman">01</span>
+              <span class="panel-tag" id="panelTag">Dissolução Conjugal</span>
+            </div>
+
+            <h3 class="panel-title" id="panelTitle">Divórcio Litigioso e Consensual</h3>
+            <p class="panel-summary" id="panelSummary">
+              Condução firme e ágil da dissolução do casamento. Quando não há acordo ou
+              há desgaste extremo, atuamos de forma resolutiva para proteger a mulher
+              contra pressões indevidas, assegurando uma saída digna, segura e sem
+              prejuízos aos seus direitos.
             </p>
-          </article>
+
+            <div class="panel-divider"></div>
+
+            <ul class="panel-list" id="panelList">
+              <li>Proteção contra pressões indevidas</li>
+              <li>Condução firme no divórcio litigioso</li>
+              <li>Agilidade e segurança no consensual</li>
+              <li>Preservação integral dos seus direitos</li>
+            </ul>
+
+            <a
+              href="#contato"
+              class="btn-panel-link"
+              id="panelCta"
+              data-select-assunto="Divórcio Litigioso e Consensual"
+            >
+              <span>Consultar sobre este caso</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Como Funciona o Atendimento -->
-    <section class="section section-elevated" id="atendimento">
+    <!-- 04. Conheça o Dr. Otávio Figueiró (fundo branco com espaço para foto/banner à esquerda) -->
+    <section class="section bio-white-band" id="dr-otavio">
+      <div class="container bio-grid">
+        <div class="bio-media-col reveal">
+          <div class="bio-media-slot" aria-label="Espaço reservado para foto ou banner do Dr. Otávio Figueiró">
+            <div class="bio-slot-inner">
+              <span class="bio-slot-monogram" aria-hidden="true">OF</span>
+              <span class="bio-slot-label">Espaço reservado para foto ou banner</span>
+              <span class="bio-slot-size">Proporção ideal 4:5 (ex.: 1080 × 1350 px)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bio-content-col reveal">
+          <p class="kicker kicker-dark">
+            <span class="kicker-rule kicker-rule-dark"></span>
+            <span>Autoridade e Experiência Jurídica</span>
+          </p>
+
+          <h2 class="display-title display-title-dark bio-title">
+            Conheça o Dr. Otávio Figueiró
+          </h2>
+
+          <div class="bio-paragraphs">
+            <p>
+              O <strong>Dr. Otávio Figueiró</strong> (inscrito na OAB/MS sob o nº 16.942) é advogado com sólida trajetória na condução de demandas de Direito de Família e Divórcio em todo o território nacional.
+            </p>
+            <p>
+              Com forte presença no Mato Grosso do Sul e atendimento de alcance nacional, o Dr. Otávio construiu sua reputação como o advogado que ampara e defende mulheres e mães em momentos decisivos de separação, garantindo que a pensão alimentícia dos filhos e a partilha dos bens sejam rigorosamente respeitadas.
+            </p>
+            <p>
+              Foi Presidente da Comissão de Direito Tributário da OAB/MS e Membro Consultivo da Comissão Especial da OAB Nacional. É coautor de obra jurídica e consultor jurídico frequentemente convidado pelos principais veículos de comunicação do país, incluindo entrevistas no Domingo Espetacular (Record TV), Rede Globo, Band e portais como Metrópoles e R7.
+            </p>
+            <p>
+              Sua advocacia em Direito de Família é pautada por acolhimento humano, sigilo absoluto e combate firme e intransigente pelos direitos legítimos da mulher e dos filhos.
+            </p>
+          </div>
+
+          <div class="bio-credentials">
+            <div class="credential-item">
+              <span class="credential-dot" aria-hidden="true"></span>
+              <span><strong>Inscrição OAB:</strong> OAB/MS 16.942</span>
+            </div>
+            <div class="credential-item">
+              <span class="credential-dot" aria-hidden="true"></span>
+              <span><strong>Alcance:</strong> Atendimento digital em todo o Brasil</span>
+            </div>
+            <div class="credential-item">
+              <span class="credential-dot" aria-hidden="true"></span>
+              <span><strong>Tribunais:</strong> Prática perante STF, STJ e TJs</span>
+            </div>
+            <div class="credential-item">
+              <span class="credential-dot" aria-hidden="true"></span>
+              <span><strong>Mídia:</strong> Fonte jurídica em rede nacional</span>
+            </div>
+            <div class="credential-item credential-item-wide">
+              <span class="credential-dot" aria-hidden="true"></span>
+              <span><strong>Sigilo e Discrição:</strong> Protocolos rígidos de confidencialidade</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Arquivo de Imprensa e Grandes Atuações (seção criativa interativa com lightbox) -->
+    <section class="section press-archive-band" id="imprensa">
+      <!-- Logos flutuando suavemente ao redor dos cards -->
+      <div class="press-floating-layer" aria-hidden="true">
+        <div class="float-badge float-pos-1">
+          <svg viewBox="0 0 48 48" width="22" height="22" fill="currentColor">
+            <circle cx="24" cy="24" r="20" />
+            <rect x="11" y="14" width="26" height="20" rx="5" fill="#050505" />
+            <circle cx="24" cy="24" r="6.2" fill="currentColor" />
+          </svg>
+          <span>TV Globo</span>
+        </div>
+
+        <div class="float-badge float-pos-2">
+          <svg viewBox="0 0 44 44" width="22" height="22" fill="currentColor">
+            <circle cx="22" cy="22" r="17" fill="none" stroke="currentColor" stroke-width="2.4" />
+            <path d="M9 17c7-6 18-7 27-2-6-1-16 1-24 8z" />
+            <path d="M7 25c8-6 20-7 29-1-8-1-18 2-26 9z" opacity="0.72" />
+          </svg>
+          <span>Record</span>
+        </div>
+
+        <div class="float-badge float-pos-3">
+          <span class="float-wordmark">LEO DIAS</span>
+        </div>
+
+        <div class="float-badge float-pos-4">
+          <svg viewBox="0 0 88 44" width="32" height="16" fill="currentColor">
+            <path d="M6 22C16 9 30 6 44 6s28 3 38 16c-10 13-24 16-38 16S16 35 6 22zm38 10a10 10 0 1 0 0-20 10 10 0 0 0 0 20z" fill-rule="evenodd" />
+            <circle cx="44" cy="22" r="5.5" />
+          </svg>
+          <span>Band</span>
+        </div>
+
+        <div class="float-badge float-pos-5">
+          <svg viewBox="0 0 48 48" width="20" height="20" fill="currentColor">
+            <circle cx="24" cy="24" r="20" />
+            <rect x="11" y="14" width="26" height="20" rx="5" fill="#050505" />
+            <circle cx="24" cy="24" r="6.2" fill="currentColor" />
+          </svg>
+          <span>TV Globo</span>
+        </div>
+
+        <div class="float-badge float-pos-6">
+          <span class="float-wordmark">LEO DIAS</span>
+        </div>
+
+        <div class="float-badge float-pos-7">
+          <svg viewBox="0 0 44 44" width="20" height="20" fill="currentColor">
+            <circle cx="22" cy="22" r="17" fill="none" stroke="currentColor" stroke-width="2.4" />
+            <path d="M9 17c7-6 18-7 27-2-6-1-16 1-24 8z" />
+            <path d="M7 25c8-6 20-7 29-1-8-1-18 2-26 9z" opacity="0.72" />
+          </svg>
+          <span>Record</span>
+        </div>
+
+        <div class="float-badge float-pos-8">
+          <svg viewBox="0 0 88 44" width="30" height="15" fill="currentColor">
+            <path d="M6 22C16 9 30 6 44 6s28 3 38 16c-10 13-24 16-38 16S16 35 6 22zm38 10a10 10 0 1 0 0-20 10 10 0 0 0 0 20z" fill-rule="evenodd" />
+            <circle cx="44" cy="22" r="5.5" />
+          </svg>
+          <span>Band</span>
+        </div>
+      </div>
+
       <div class="container">
-        <div class="section-header reveal">
-          <div class="eyebrow">
-            <span class="eyebrow-line"></span>
-            <span>Atendimento</span>
+        <div class="press-archive-header reveal">
+          <div>
+            <p class="kicker">
+              <span class="kicker-rule"></span>
+              <span>Provas de Autoridade</span>
+            </p>
+            <h2 class="display-title">
+              Repercussão na Grande Imprensa e <em>Produção Jurídica</em>
+            </h2>
           </div>
-          <h2 class="section-title">
-            Um processo claro para você decidir com tranquilidade
-          </h2>
+
+          <div class="press-archive-controls">
+            <p class="press-archive-hint">
+              Clique sobre os registros para ampliar as matérias, entrevistas e publicações.
+            </p>
+            <div class="press-filters" role="group" aria-label="Filtrar registros de imprensa">
+              <button type="button" class="press-filter is-active" data-filter="all">Todos</button>
+              <button type="button" class="press-filter" data-filter="tv">TV &amp; Rádio</button>
+              <button type="button" class="press-filter" data-filter="jornais">Jornais &amp; Revistas</button>
+              <button type="button" class="press-filter" data-filter="obra">Obras</button>
+            </div>
+          </div>
         </div>
 
-        <div class="steps-grid">
-          <div class="step-item reveal">
-            <div class="step-number">1</div>
-            <h3>Escuta sigilosa</h3>
-            <p>
-              Compreendemos os detalhes da sua situação familiar com acolhimento, respeito e
-              absoluta confidencialidade.
-            </p>
-          </div>
+        <div class="clipping-grid reveal">
+          <!-- Registro 01 -->
+          <article
+            class="clipping-card clipping-featured"
+            data-category="tv"
+            data-press-id="record-tv"
+            tabindex="0"
+            role="button"
+            aria-label="Ampliar registro: Record TV"
+          >
+            <div class="clipping-media">
+              <div class="clipping-placeholder">
+                <span class="clipping-num">01</span>
+                <span class="clipping-ph-label">Foto / Print da Entrevista</span>
+                <span class="clipping-ph-size">Ideal 4:5 (ex.: 1080 × 1350 px)</span>
+              </div>
+              <span class="clipping-zoom">Ampliar registro ↗</span>
+            </div>
+            <div class="clipping-body">
+              <div class="clipping-meta">
+                <span class="clipping-outlet">Record TV</span>
+                <span class="clipping-type">Rede Nacional</span>
+              </div>
+              <h3 class="clipping-title">Entrevista sobre caso de repercussão nacional</h3>
+              <p class="clipping-excerpt">
+                Participação ao vivo e reportagem especial no Domingo Espetacular analisando direitos familiares e proteção patrimonial.
+              </p>
+            </div>
+          </article>
 
-          <div class="step-item reveal">
-            <div class="step-number">2</div>
-            <h3>Estratégia personalizada</h3>
-            <p>
-              Apresentamos os caminhos jurídicos possíveis, riscos e alternativas — consensuais
-              ou judiciais — em linguagem clara e objetiva.
-            </p>
-          </div>
+          <!-- Registro 02 -->
+          <article
+            class="clipping-card"
+            data-category="tv"
+            data-press-id="coletiva"
+            tabindex="0"
+            role="button"
+            aria-label="Ampliar registro: Coletiva de Imprensa"
+          >
+            <div class="clipping-media">
+              <div class="clipping-placeholder">
+                <span class="clipping-num">02</span>
+                <span class="clipping-ph-label">Foto da Coletiva</span>
+                <span class="clipping-ph-size">Ideal 4:5 (ex.: 1080 × 1350 px)</span>
+              </div>
+              <span class="clipping-zoom">Ampliar registro ↗</span>
+            </div>
+            <div class="clipping-body">
+              <div class="clipping-meta">
+                <span class="clipping-outlet">Coletiva de Imprensa</span>
+                <span class="clipping-type">CBN · Band · Globo</span>
+              </div>
+              <h3 class="clipping-title">Microfones da CBN, Band, TVE e Rede Globo</h3>
+              <p class="clipping-excerpt">
+                Pronunciamento à imprensa sobre atuação jurídica de destaque em caso de grande impacto público.
+              </p>
+            </div>
+          </article>
 
-          <div class="step-item reveal">
-            <div class="step-number">3</div>
-            <h3>Condução segura</h3>
-            <p>
-              Acompanhamento próximo em cada etapa do caso, com comunicação transparente e
-              firmeza na defesa dos seus direitos.
-            </p>
+          <!-- Registro 03 -->
+          <article
+            class="clipping-card"
+            data-category="obra"
+            data-press-id="livraria-cultura"
+            tabindex="0"
+            role="button"
+            aria-label="Ampliar registro: Livraria Cultura"
+          >
+            <div class="clipping-media">
+              <div class="clipping-placeholder">
+                <span class="clipping-num">03</span>
+                <span class="clipping-ph-label">Foto do Lançamento</span>
+                <span class="clipping-ph-size">Ideal 4:5 (ex.: 1080 × 1350 px)</span>
+              </div>
+              <span class="clipping-zoom">Ampliar registro ↗</span>
+            </div>
+            <div class="clipping-body">
+              <div class="clipping-meta">
+                <span class="clipping-outlet">Livraria Cultura</span>
+                <span class="clipping-type">Obra Jurídica</span>
+              </div>
+              <h3 class="clipping-title">Coautoria de livro jurídico publicado nacionalmente</h3>
+              <p class="clipping-excerpt">
+                Lançamento oficial de obra coletiva com contribuição doutrinária em Direito e proteção patrimonial.
+              </p>
+            </div>
+          </article>
+
+          <!-- Registro 04 -->
+          <article
+            class="clipping-card"
+            data-category="jornais"
+            data-press-id="capa-revista"
+            tabindex="0"
+            role="button"
+            aria-label="Ampliar registro: Capa de Revista"
+          >
+            <div class="clipping-media">
+              <div class="clipping-placeholder">
+                <span class="clipping-num">04</span>
+                <span class="clipping-ph-label">Capa / Matéria</span>
+                <span class="clipping-ph-size">Ideal 4:5 (ex.: 1080 × 1350 px)</span>
+              </div>
+              <span class="clipping-zoom">Ampliar registro ↗</span>
+            </div>
+            <div class="clipping-body">
+              <div class="clipping-meta">
+                <span class="clipping-outlet">Capa de Revista</span>
+                <span class="clipping-type">Editorial</span>
+              </div>
+              <h3 class="clipping-title">Reconhecimento editorial em âmbito nacional</h3>
+              <p class="clipping-excerpt">
+                Destaque de capa retratando atuação jurídica firme e vitórias de grande repercussão.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Trajeto Desenhado de Atendimento Jurídico -->
+    <section class="section journey-band" id="atendimento">
+      <div class="container">
+        <div class="journey-header reveal">
+          <p class="kicker kicker-dark">
+            <span class="kicker-rule kicker-rule-dark"></span>
+            <span>Passo a Passo Transparente</span>
+          </p>
+          <h2 class="display-title display-title-dark">
+            Como funciona o <em>atendimento jurídico</em>
+          </h2>
+          <p class="journey-subtitle">
+            Entenda as 4 etapas para receber uma análise precisa, segura e estratégica do seu caso, de qualquer lugar do Brasil:
+          </p>
+        </div>
+
+        <div class="journey-map reveal">
+          <!-- Trajeto desenhado em SVG conectando as 4 etapas -->
+          <svg class="journey-svg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              class="journey-path-bg"
+              d="M 110 60 C 230 16, 310 16, 410 60 C 510 104, 600 104, 710 60 C 820 16, 930 16, 1090 60"
+            />
+            <path
+              class="journey-path-gold"
+              d="M 110 60 C 230 16, 310 16, 410 60 C 510 104, 600 104, 710 60 C 820 16, 930 16, 1090 60"
+            />
+          </svg>
+
+          <div class="journey-steps">
+            <article class="journey-step">
+              <div class="journey-node-wrap">
+                <span class="journey-node">01</span>
+              </div>
+              <div class="journey-card">
+                <h3>Primeiro Contato Confidencial</h3>
+                <p>
+                  Envie uma mensagem pelo WhatsApp relatando brevemente sua situação (divórcio, pensão alimentícia, guarda dos filhos ou partilha de bens). O atendimento é 100% sigiloso.
+                </p>
+              </div>
+            </article>
+
+            <article class="journey-step journey-step-offset">
+              <div class="journey-node-wrap">
+                <span class="journey-node">02</span>
+              </div>
+              <div class="journey-card">
+                <h3>Análise e Levantamento da Situação</h3>
+                <p>
+                  Nossa equipe reúne as informações fundamentais para que o Dr. Otávio Figueiró compreenda o cenário fático, identifique riscos de desamparo ou ocultação de bens e trace a estratégia jurídica segura.
+                </p>
+              </div>
+            </article>
+
+            <article class="journey-step">
+              <div class="journey-node-wrap">
+                <span class="journey-node">03</span>
+              </div>
+              <div class="journey-card">
+                <h3>Proposta de Atuação e Honorários Claros</h3>
+                <p>
+                  Você recebe um diagnóstico transparente sobre as medidas cabíveis (pedidos de urgência, alimentos provisórios e partilha) e condições de contratação claras, sem termos complicados.
+                </p>
+              </div>
+            </article>
+
+            <article class="journey-step journey-step-offset">
+              <div class="journey-node-wrap">
+                <span class="journey-node">04</span>
+              </div>
+              <div class="journey-card">
+                <h3>Atuação Firme e Acompanhamento Constante</h3>
+                <p>
+                  Ingressamos com as medidas necessárias para assegurar a pensão dos filhos, a guarda e o patrimônio devido, mantendo você amparada e informada a cada passo do processo.
+                </p>
+              </div>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Sobre o Escritório -->
-    <section class="section section-dark" id="sobre">
-      <div class="container about-grid">
-        <div class="about-copy reveal">
-          <div class="eyebrow">
-            <span class="eyebrow-line"></span>
-            <span>Otávio Figueiró Advogados</span>
-          </div>
-          <h2 class="section-title">
-            Rigor jurídico aliado ao cuidado humano
+    <!-- Atendimento Reservado & Contato -->
+    <section class="section contact-band" id="contato">
+      <div class="container contact-layout">
+        <div class="contact-copy reveal">
+          <p class="kicker">
+            <span class="kicker-rule"></span>
+            <span>04 — Atendimento Reservado</span>
+          </p>
+          <h2 class="display-title">
+            Inicie uma conversa <em>confidencial</em>
           </h2>
-          <p>
-            Decisões de família exigem equilíbrio entre sensibilidade e firmeza técnica.
-            Nosso escritório atua de forma dedicada para oferecer previsibilidade, sigilo e
-            respaldo jurídico sólido em todas as fases da transição familiar.
-          </p>
-          <p>
-            Mais do que resolver um conflito imediato, nosso compromisso é proteger sua
-            família, preservar seus direitos e estruturar um recomeço seguro.
-          </p>
-        </div>
-
-        <div class="values-panel reveal">
-          <div class="value-row">
-            <span class="value-title">Sigilo e Discrição</span>
-            <span class="value-desc">Condução reservada de informações pessoais e patrimoniais.</span>
-          </div>
-          <div class="value-row">
-            <span class="value-title">Comunicação Clara</span>
-            <span class="value-desc">Orientação objetiva sobre direitos, deveres e próximos passos.</span>
-          </div>
-          <div class="value-row">
-            <span class="value-title">Atuação Estratégica</span>
-            <span class="value-desc">Planejamento jurídico individualizado para cada realidade familiar.</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contato -->
-    <section class="section section-contact" id="contato">
-      <div class="container contact-grid">
-        <div class="contact-info reveal">
-          <div class="eyebrow">
-            <span class="eyebrow-line"></span>
-            <span>Contato</span>
-          </div>
-          <h2 class="section-title">
-            Converse com um especialista em Direito de Família
-          </h2>
-          <p class="section-desc">
-            Envie sua mensagem para solicitar uma orientação inicial sigilosa. Em breve
-            retornaremos com as informações para agendamento.
+          <p class="contact-lead">
+            Preencha os dados ao lado para solicitar um retorno sigiloso sobre sua
+            demanda em Direito de Família.
           </p>
 
-          <div class="contact-details">
-            <div class="detail-item">
-              <span class="detail-label">Atendimento</span>
-              <span class="detail-value">Presencial e Online (Brasil e Exterior)</span>
+          <div class="contact-meta-list">
+            <div class="contact-meta-row">
+              <span class="meta-label">Modalidade</span>
+              <span class="meta-value">Presencial e Online</span>
             </div>
-            <div class="detail-item">
-              <span class="detail-label">WhatsApp</span>
-              <span class="detail-value">(00) 00000-0000</span>
+            <div class="contact-meta-row">
+              <span class="meta-label">WhatsApp</span>
+              <span class="meta-value">(00) 00000-0000</span>
             </div>
-            <div class="detail-item">
-              <span class="detail-label">E-mail</span>
-              <span class="detail-value">contato@otaviofigueiro.adv.br</span>
+            <div class="contact-meta-row">
+              <span class="meta-label">E-mail</span>
+              <span class="meta-value">contato@otaviofigueiro.adv.br</span>
             </div>
           </div>
         </div>
 
-        <form class="contact-form reveal" id="contactForm">
-          <div class="form-group">
+        <form class="atelier-form reveal" id="contactForm">
+          <div class="field">
             <label for="nome">Nome completo</label>
-            <input type="text" id="nome" name="nome" placeholder="Seu nome" required />
+            <input type="text" id="nome" name="nome" placeholder="Como deseja ser chamado" required />
           </div>
 
-          <div class="form-row">
-            <div class="form-group">
+          <div class="field-row">
+            <div class="field">
               <label for="telefone">WhatsApp / Telefone</label>
               <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" required />
             </div>
-            <div class="form-group">
-              <label for="assunto">Assunto</label>
+            <div class="field">
+              <label for="assunto">Área de interesse</label>
               <select id="assunto" name="assunto" required>
                 <option value="">Selecione...</option>
-                <option value="Divórcio">Divórcio</option>
-                <option value="Pensão Alimentícia">Pensão Alimentícia</option>
-                <option value="Guarda dos Filhos">Guarda dos Filhos</option>
-                <option value="Partilha de Bens">Partilha de Bens</option>
+                <option value="Divórcio Litigioso e Consensual">Divórcio Litigioso e Consensual</option>
+                <option value="Pensão Alimentícia">Pensão Alimentícia (Fixação, Revisão e Cobrança)</option>
+                <option value="Partilha Justa de Bens e Ocultação Patrimonial">Partilha Justa de Bens e Ocultação Patrimonial</option>
+                <option value="Guarda dos Filhos, Convivência e Alimentos Gravídicos">Guarda dos Filhos, Convivência e Alimentos Gravídicos</option>
+                <option value="Medidas de Urgência e Separação de Corpos">Medidas de Urgência e Separação de Corpos</option>
                 <option value="Outro assunto de Família">Outro assunto de Família</option>
               </select>
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="mensagem">Resumo da sua situação (opcional)</label>
+          <div class="field">
+            <label for="mensagem">Síntese da situação (opcional)</label>
             <textarea
               id="mensagem"
               name="mensagem"
-              rows="4"
-              placeholder="Conte brevemente como podemos ajudar..."
+              rows="3"
+              placeholder="Informações essenciais para direcionarmos o primeiro atendimento..."
             ></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary btn-full">
-            Enviar Solicitação
-          </button>
-          <p class="form-note" id="formFeedback" role="status" aria-live="polite"></p>
+          <div class="form-actions">
+            <button type="submit" class="btn-editorial btn-submit">
+              <span>Enviar solicitação reservada</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
   </main>
 
-  <!-- Rodapé -->
+  <!-- Rodapé Arquitetônico -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
+    <div class="container footer-grid">
+      <div class="footer-brand-block">
         <span class="brand-name">Otávio Figueiró</span>
         <span class="brand-sub">Advogados</span>
       </div>
-      <p class="footer-copy">
-        &copy; <span id="currentYear"></span> Otávio Figueiró Advogados. Todos os direitos reservados.
+      <div class="footer-nav">
+        <a href="#inicio">Início</a>
+        <a href="#atuacao">Atuação</a>
+        <a href="#dr-otavio">Dr. Otávio</a>
+        <a href="#imprensa">Imprensa</a>
+        <a href="#atendimento">Atendimento</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <p class="footer-legal">
+        &copy; <span id="currentYear"></span> <span id="footerBrandLegal">Otávio Figueiró Advogados</span> &nbsp;·&nbsp; <span id="footerOabLegal">OAB/MS 16.942</span> &nbsp;·&nbsp; <a href="admin.html" class="footer-admin-link">Admin</a>
       </p>
     </div>
   </footer>
 
+  <!-- Botão Flutuante de WhatsApp -->
+  <div id="whatsappFloatContainer"></div>
+
+  <!-- Lightbox Editorial para Registros de Imprensa -->
+  <div class="press-lightbox" id="pressLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fechar janela">✕</button>
+      <div class="lightbox-content">
+        <div class="lightbox-media" id="lightboxMedia"></div>
+        <div class="lightbox-info">
+          <p class="kicker">
+            <span class="kicker-rule"></span>
+            <span id="lightboxOutlet">Veículo</span>
+          </p>
+          <h3 class="lightbox-title" id="lightboxTitle">Título do registro</h3>
+          <p class="lightbox-desc" id="lightboxDesc"></p>
+          <div class="lightbox-nav">
+            <button type="button" class="lightbox-nav-btn" id="lightboxPrev">← Anterior</button>
+            <button type="button" class="lightbox-nav-btn" id="lightboxNext">Próximo →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="site-config.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
