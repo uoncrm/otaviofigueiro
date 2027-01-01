@@ -147,9 +147,31 @@ if (siteConfig.hero) {
 }
 
 // 4. Faixa Marquee Imprensa
-if (siteConfig.marquee?.title) {
+const MARQUEE_SVG_ICONS = {
+  "record-news": `<svg viewBox="0 0 185 44" height="30" fill="currentColor" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 17c7-6 18-7 27-2-6-1-16 1-24 8z"/><path d="M7 25c8-6 20-7 29-1-8-1-18 2-26 9z" opacity="0.7"/><rect x="46" y="13" width="17" height="17" rx="1.5"/><rect x="66" y="13" width="17" height="17" rx="1.5"/><rect x="86" y="13" width="17" height="17" rx="1.5"/><rect x="106" y="13" width="17" height="17" rx="1.5"/><text x="54.5" y="25.5" text-anchor="middle" font-family="Exo 2, sans-serif" font-size="11" font-weight="700" fill="#070707">N</text><text x="74.5" y="25.5" text-anchor="middle" font-family="Exo 2, sans-serif" font-size="11" font-weight="700" fill="#070707">E</text><text x="94.5" y="25.5" text-anchor="middle" font-family="Exo 2, sans-serif" font-size="11" font-weight="700" fill="#070707">W</text><text x="114.5" y="25.5" text-anchor="middle" font-family="Exo 2, sans-serif" font-size="11" font-weight="700" fill="#070707">S</text></svg>`,
+  band: `<svg viewBox="0 0 88 44" height="30" fill="currentColor" aria-hidden="true"><path d="M6 22C16 9 30 6 44 6s28 3 38 16c-10 13-24 16-38 16S16 35 6 22zm38 10a10 10 0 1 0 0-20 10 10 0 0 0 0 20z" fill-rule="evenodd"/><circle cx="44" cy="22" r="5.5"/></svg>`,
+  cbn: `<svg viewBox="0 0 120 44" height="30" fill="currentColor" aria-hidden="true"><text x="60" y="33" text-anchor="middle" font-family="Exo 2, Arial, sans-serif" font-size="31" font-weight="800" font-style="italic" letter-spacing="1">CBN</text></svg>`,
+  r7: `<svg viewBox="0 0 56 48" height="32" fill="currentColor" aria-hidden="true"><path d="M12 6h32a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H20l-10 7v-7a8 8 0 0 1-6-7.7V14a8 8 0 0 1 8-8z"/><text x="28" y="30" text-anchor="middle" font-family="Exo 2, Arial, sans-serif" font-size="20" font-weight="800" fill="#070707">R7</text></svg>`,
+  metropoles: `<svg viewBox="0 0 218 44" height="28" fill="currentColor" aria-hidden="true"><rect x="4" y="8" width="6" height="28"/><rect x="15" y="8" width="6" height="28"/><rect x="26" y="8" width="6" height="28"/><rect x="4" y="8" width="28" height="5.5"/><text x="41" y="32" font-family="Exo 2, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="2.2">ETRÓPOLES</text></svg>`,
+  globo: `<svg viewBox="0 0 48 48" height="32" fill="currentColor" aria-hidden="true"><circle cx="24" cy="24" r="20"/><rect x="11" y="14" width="26" height="20" rx="5" fill="#070707"/><circle cx="24" cy="24" r="6.2" fill="currentColor"/></svg>`
+};
+
+if (siteConfig.marquee) {
   const pressTitle = document.querySelector(".press-title");
-  if (pressTitle) pressTitle.textContent = siteConfig.marquee.title;
+  if (pressTitle && siteConfig.marquee.title) pressTitle.textContent = siteConfig.marquee.title;
+
+  const track = document.querySelector(".marquee-track");
+  if (track && Array.isArray(siteConfig.marquee.logos) && siteConfig.marquee.logos.length) {
+    const groupHtml = siteConfig.marquee.logos
+      .map((l) => {
+        const inner = l.image
+          ? `<img src="${escapeHtml(l.image)}" alt="${escapeHtml(l.name)}" class="press-logo-img" />`
+          : MARQUEE_SVG_ICONS[l.iconType] || `<span class="float-wordmark">${escapeHtml(l.name)}</span>`;
+        return `<div class="press-logo" aria-label="${escapeHtml(l.name)}">${inner}</div>`;
+      })
+      .join("");
+    track.innerHTML = `<div class="marquee-group">${groupHtml}</div><div class="marquee-group" aria-hidden="true">${groupHtml}</div>`;
+  }
 }
 
 // 5. Demandas Especializadas (#atuacao)
@@ -241,10 +263,34 @@ if (siteConfig.drOtavio) {
 }
 
 // 7. Imprensa & Matérias (#imprensa)
+const FLOAT_SVG_ICONS = {
+  globo: `<svg viewBox="0 0 48 48" width="22" height="22" fill="currentColor"><circle cx="24" cy="24" r="20"/><rect x="11" y="14" width="26" height="20" rx="5" fill="#050505"/><circle cx="24" cy="24" r="6.2" fill="currentColor"/></svg>`,
+  record: `<svg viewBox="0 0 44 44" width="22" height="22" fill="currentColor"><circle cx="22" cy="22" r="17" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 17c7-6 18-7 27-2-6-1-16 1-24 8z"/><path d="M7 25c8-6 20-7 29-1-8-1-18 2-26 9z" opacity="0.72"/></svg>`,
+  band: `<svg viewBox="0 0 88 44" width="32" height="16" fill="currentColor"><path d="M6 22C16 9 30 6 44 6s28 3 38 16c-10 13-24 16-38 16S16 35 6 22zm38 10a10 10 0 1 0 0-20 10 10 0 0 0 0 20z" fill-rule="evenodd"/><circle cx="44" cy="22" r="5.5"/></svg>`
+};
+
 if (siteConfig.imprensa) {
   const imp = siteConfig.imprensa;
   const impSection = document.getElementById("imprensa");
   if (impSection) {
+    const floatLayer = impSection.querySelector(".press-floating-layer");
+    if (floatLayer && Array.isArray(imp.floatingLogos)) {
+      floatLayer.innerHTML = imp.floatingLogos
+        .map((fl, idx) => {
+          const posClass = `float-pos-${(idx % 8) + 1}`;
+          if (fl.image) {
+            return `<div class="float-badge ${posClass}"><img src="${escapeHtml(fl.image)}" alt="${escapeHtml(fl.label)}" class="float-badge-img" />${fl.label ? `<span>${escapeHtml(fl.label)}</span>` : ""}</div>`;
+          }
+          const icon = FLOAT_SVG_ICONS[fl.iconType] || "";
+          const labelHtml =
+            fl.iconType === "wordmark" || !icon
+              ? `<span class="float-wordmark">${escapeHtml(fl.label)}</span>`
+              : `<span>${escapeHtml(fl.label)}</span>`;
+          return `<div class="float-badge ${posClass}">${icon}${labelHtml}</div>`;
+        })
+        .join("");
+    }
+
     const kEl = impSection.querySelector(".kicker span:last-child");
     const hEl = impSection.querySelector(".display-title");
     const hintEl = impSection.querySelector(".press-archive-hint");
