@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Admin — Otávio Figueiró Advogados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <span class="admin-monogram">OF</span>
+        <div>
+          <div class="admin-brand-title">Painel Admin</div>
+          <div class="admin-brand-sub">Otávio Figueiró</div>
+        </div>
+      </div>
+
+      <nav class="admin-nav" aria-label="Seções do painel">
+        <button type="button" class="admin-nav-btn is-active" data-tab="identidade">Identidade &amp; Logos</button>
+        <button type="button" class="admin-nav-btn" data-tab="hero">Banner Inicial (Hero)</button>
+        <button type="button" class="admin-nav-btn" data-tab="whatsapp">Botão Flutuante WhatsApp</button>
+        <button type="button" class="admin-nav-btn" data-tab="cores">Fundos &amp; Cores</button>
+        <button type="button" class="admin-nav-btn" data-tab="atuacao">Demandas Especializadas</button>
+        <button type="button" class="admin-nav-btn" data-tab="drotavio">Dr. Otávio &amp; Foto</button>
+        <button type="button" class="admin-nav-btn" data-tab="imprensa">Imprensa &amp; Matérias</button>
+        <button type="button" class="admin-nav-btn" data-tab="atendimento">Atendimento &amp; Contato</button>
+        <button type="button" class="admin-nav-btn" data-tab="publicar">Exportar &amp; Publicar</button>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn-outline-gold btn-block">
+          Ver Site Ao Vivo ↗
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h1 class="admin-page-title" id="adminPageTitle">Identidade &amp; Logos</h1>
+          <p class="admin-page-sub">Edite qualquer texto, imagem, cor de fundo ou botão e clique em Salvar.</p>
+        </div>
+
+        <div class="admin-topbar-actions">
+          <button type="button" class="btn-outline-gold" id="btnResetDefaults">Restaurar Padrão</button>
+          <button type="button" class="btn-gold" id="btnSaveAll">Salvar Alterações</button>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <!-- TAB 1: IDENTIDADE & LOGOS -->
+        <section class="admin-panel is-active" id="tab-identidade">
+          <div class="card-grid-2">
+            <div class="admin-card">
+              <h2>Marca &amp; OAB</h2>
+              <div class="field">
+                <label for="brandName">Nome do Escritório</label>
+                <input type="text" id="brandName" />
+              </div>
+              <div class="field">
+                <label for="brandSub">Subtítulo</label>
+                <input type="text" id="brandSub" />
+              </div>
+              <div class="field-row-2">
+                <div class="field">
+                  <label for="brandMonogram">Monograma (sem logo)</label>
+                  <input type="text" id="brandMonogram" maxlength="4" />
+                </div>
+                <div class="field">
+                  <label for="brandOab">Registro OAB</label>
+                  <input type="text" id="brandOab" />
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <h2>Logo do Cabeçalho</h2>
+              <p class="help-text">Envie uma imagem PNG/WEBP/SVG para substituir o monograma circular no topo do site.</p>
+              <div class="image-upload-box">
+                <div class="image-preview" id="previewBrandLogo">
+                  <span>Sem logo enviada (usando monograma)</span>
+                </div>
+                <div class="upload-controls">
+                  <label class="btn-outline-gold btn-sm">
+                    Enviar Logo
+                    <input type="file" id="uploadBrandLogo" accept="image/*" hidden />
+                  </label>
+                  <button type="button" class="btn-ghost-danger btn-sm" id="clearBrandLogo">Usar Monograma</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: BANNER INICIAL (HERO) -->
+        <section class="admin-panel" id="tab-hero">
+          <div class="card-grid-2">
+            <div class="admin-card">
+              <h2>Banner Desktop (1920 × 1080 px)</h2>
+              <div class="image-upload-box">
+                <div class="image-preview image-preview-wide" id="previewHeroDesktop"></div>
+                <div class="upload-controls">
+                  <label class="btn-outline-gold btn-sm">
+                    Trocar Banner Desktop
+                    <input type="file" id="uploadHeroDesktop" accept="image/*" hidden />
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <h2>Banner Mobile (1600 × 2000 px)</h2>
+              <div class="image-upload-box">
+                <div class="image-preview image-preview-tall" id="previewHeroMobile"></div>
+                <div class="upload-controls">
+                  <label class="btn-outline-gold btn-sm">
+                    Trocar Banner Mobile
+                    <input type="file" id="uploadHeroMobile" accept="image/*" hidden />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h2>Textos do Banner Inicial</h2>
+            <div class="field">
+              <label for="heroKicker">Etiqueta Superior (Kicker)</label>
+              <input type="text" id="heroKicker" />
+            </div>
+            <div class="field-row-3">
+              <div class="field">
+                <label for="heroLine1">Título — Linha 1</label>
+                <input type="text" id="heroLine1" />
+              </div>
+              <div class="field">
+                <label for="heroLine2">Título — Linha 2</label>
+                <input type="text" id="heroLine2" />
+              </div>
+              <div class="field">
+                <label for="heroLine3">Título — Linha 3 (Dourado)</label>
+                <input type="text" id="heroLine3" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="heroLead">Subtítulo</label>
+              <textarea id="heroLead" rows="3"></textarea>
+            </div>
+            <div class="field-row-2">
+              <div class="field">
+                <label for="heroCtaText">Texto do Botão Principal</label>
+                <input type="text" id="heroCtaText" />
+              </div>
+              <div class="field">
+                <label for="heroSecondaryText">Texto do Link Secundário</label>
+                <input type="text" id="heroSecondaryText" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="heroFooterMeta">Barra Inferior do Banner</label>
+              <input type="text" id="heroFooterMeta" />
+            </div>
+            <div class="field">
+              <label for="marqueeTitle">Texto da Faixa de Imprensa (Logos em movimento)</label>
+              <input type="text" id="marqueeTitle" />
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: BOTÃO FLUTUANTE WHATSAPP -->
+        <section class="admin-panel" id="tab-whatsapp">
+          <div class="admin-card">
+            <h2>Botão Flutuante de WhatsApp &amp; Links Diretos</h2>
+            <p class="help-text">
+              Este número alimenta o botão flutuante no canto inferior direito, o botão principal do banner e o envio do formulário.
+            </p>
+            <div class="toggle-row">
+              <label class="switch">
+                <input type="checkbox" id="waEnabled" />
+                <span class="slider"></span>
+              </label>
+              <span>Exibir botão flutuante de WhatsApp no site</span>
+            </div>
+            <div class="field-row-2">
+              <div class="field">
+                <label for="waNumber">Número do WhatsApp (somente dígitos com DDI 55)</label>
+                <input type="text" id="waNumber" placeholder="5567999999999" />
+              </div>
+              <div class="field">
+                <label for="waLabel">Texto do Botão Flutuante</label>
+                <input type="text" id="waLabel" placeholder="Falar no WhatsApp" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="waMessage">Mensagem Pré-preenchida ao Abrir o WhatsApp</label>
+              <textarea id="waMessage" rows="3"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: FUNDOS & CORES -->
+        <section class="admin-panel" id="tab-cores">
+          <div class="admin-card">
+            <h2>Fundos das Seções &amp; Categorias</h2>
+            <div class="color-grid">
+              <div class="color-field">
+                <label for="colorAtuacaoBg">Fundo — Demandas Especializadas</label>
+                <div class="color-input-wrap">
+                  <input type="color" id="colorAtuacaoBg" />
+                  <input type="text" id="hexAtuacaoBg" class="hex-input" />
+                </div>
+              </div>
+
+              <div class="color-field">
+                <label for="colorAtuacaoActiveText">Texto do Tópico Selecionado</label>
+                <div class="color-input-wrap">
+                  <input type="color" id="colorAtuacaoActiveText" />
+                  <input type="text" id="hexAtuacaoActiveText" class="hex-input" />
+                </div>
+              </div>
+
+              <div class="color-field">
+                <label for="colorDrOtavioBg">Fundo — Conheça o Dr. Otávio</label>
+                <div class="color-input-wrap">
+                  <input type="color" id="colorDrOtavioBg" />
+                  <input type="text" id="hexDrOtavioBg" class="hex-input" />
+                </div>
+              </div>
+
+              <div class="color-field">
+                <label for="colorImprensaBg">Fundo — Imprensa &amp; Matérias</label>
+                <div class="color-input-wrap">
+                  <input type="color" id="colorImprensaBg" />
+                  <input type="text" id="hexImprensaBg" class="hex-input" />
+                </div>
+              </div>
+
+              <div class="color-field">
+                <label for="colorAtendimentoBg">Fundo — Como Funciona (Trajeto)</label>
+                <div class="color-input-wrap">
+                  <input type="color" id="colorAtendimentoBg" />
+                  <input type="text" id="hexAtendimentoBg" class="hex-input" />
+                </div>
+              </div>
+
+              <div class="color-field">
+                <label for="colorContatoBg">Fundo — Contato</label>
+                <div class="color-input-wrap">
+                  <input type="color" id="colorContatoBg" />
+                  <input type="text" id="hexContatoBg" class="hex-input" />
+                </div>
+              </div>
+            </div>
+
+            <div class="field" style="margin-top: 24px;">
+              <label for="colorAtuacaoActiveBg">Fundo da Categoria Selecionada (Cor sólida ou Gradiente CSS)</label>
+              <div class="preset-pills" id="activeBgPresets">
+                <button type="button" class="preset-pill" data-val="linear-gradient(95deg, #b89146 0%, #cfb06e 100%)">Dourado Clean</button>
+                <button type="button" class="preset-pill" data-val="linear-gradient(105deg, #8f6419 0%, #c6983d 42%, #dfb964 74%, #ad7e28 100%)">Dourado Metálico</button>
+                <button type="button" class="preset-pill" data-val="#161513">Preto Editorial</button>
+                <button type="button" class="preset-pill" data-val="#1d2b3a">Azul Jurídico</button>
+              </div>
+              <input type="text" id="colorAtuacaoActiveBg" />
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: DEMANDAS ESPECIALIZADAS -->
+        <section class="admin-panel" id="tab-atuacao">
+          <div class="admin-card">
+            <h2>Cabeçalho da Seção</h2>
+            <div class="field-row-3">
+              <div class="field">
+                <label for="atuacaoKicker">Etiqueta</label>
+                <input type="text" id="atuacaoKicker" />
+              </div>
+              <div class="field">
+                <label for="atuacaoTitleBefore">Título (parte normal)</label>
+                <input type="text" id="atuacaoTitleBefore" />
+              </div>
+              <div class="field">
+                <label for="atuacaoTitleAccent">Título (parte dourada)</label>
+                <input type="text" id="atuacaoTitleAccent" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="atuacaoIntro">Texto Introdutório</label>
+              <textarea id="atuacaoIntro" rows="2"></textarea>
+            </div>
+          </div>
+
+          <div id="atuacaoItemsContainer" class="stack-list"></div>
+        </section>
+
+        <!-- TAB 6: DR. OTÁVIO -->
+        <section class="admin-panel" id="tab-drotavio">
+          <div class="card-grid-2">
+            <div class="admin-card">
+              <h2>Foto / Banner do Dr. Otávio (4:5)</h2>
+              <div class="image-upload-box">
+                <div class="image-preview image-preview-tall" id="previewDrPhoto">
+                  <span>Espaço 4:5 sem foto ainda</span>
+                </div>
+                <div class="upload-controls">
+                  <label class="btn-outline-gold btn-sm">
+                    Enviar Foto / Banner
+                    <input type="file" id="uploadDrPhoto" accept="image/*" hidden />
+                  </label>
+                  <button type="button" class="btn-ghost-danger btn-sm" id="clearDrPhoto">Remover</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <h2>Textos Institucionais</h2>
+              <div class="field">
+                <label for="drKicker">Etiqueta Superior</label>
+                <input type="text" id="drKicker" />
+              </div>
+              <div class="field">
+                <label for="drTitle">Título</label>
+                <input type="text" id="drTitle" />
+              </div>
+              <div class="field">
+                <label for="drParagraphs">Parágrafos (um por linha)</label>
+                <textarea id="drParagraphs" rows="9"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h2>Credenciais em Destaque</h2>
+            <div id="drCredentialsContainer" class="stack-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 7: IMPRENSA & MATÉRIAS -->
+        <section class="admin-panel" id="tab-imprensa">
+          <div class="admin-card">
+            <div class="card-header-row">
+              <h2>Matérias, Entrevistas e Publicações</h2>
+              <button type="button" class="btn-gold btn-sm" id="btnAddPress">+ Nova Matéria</button>
+            </div>
+            <div class="field-row-3">
+              <div class="field">
+                <label for="impKicker">Etiqueta</label>
+                <input type="text" id="impKicker" />
+              </div>
+              <div class="field">
+                <label for="impTitleBefore">Título (normal)</label>
+                <input type="text" id="impTitleBefore" />
+              </div>
+              <div class="field">
+                <label for="impTitleAccent">Título (dourado)</label>
+                <input type="text" id="impTitleAccent" />
+              </div>
+            </div>
+          </div>
+
+          <div id="imprensaItemsContainer" class="stack-list"></div>
+        </section>
+
+        <!-- TAB 8: ATENDIMENTO & CONTATO -->
+        <section class="admin-panel" id="tab-atendimento">
+          <div class="admin-card">
+            <h2>Passo a Passo do Atendimento (01 a 04)</h2>
+            <div class="field-row-3">
+              <div class="field">
+                <label for="atdKicker">Etiqueta</label>
+                <input type="text" id="atdKicker" />
+              </div>
+              <div class="field">
+                <label for="atdTitleBefore">Título (normal)</label>
+                <input type="text" id="atdTitleBefore" />
+              </div>
+              <div class="field">
+                <label for="atdTitleAccent">Título (dourado)</label>
+                <input type="text" id="atdTitleAccent" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="atdSubtitle">Subtítulo</label>
+              <input type="text" id="atdSubtitle" />
+            </div>
+            <div id="atdStepsContainer" class="stack-list" style="margin-top: 16px;"></div>
+          </div>
+
+          <div class="admin-card">
+            <h2>Dados da Seção de Contato</h2>
+            <div class="field-row-3">
+              <div class="field">
+                <label for="ctKicker">Etiqueta</label>
+                <input type="text" id="ctKicker" />
+              </div>
+              <div class="field">
+                <label for="ctTitleBefore">Título (normal)</label>
+                <input type="text" id="ctTitleBefore" />
+              </div>
+              <div class="field">
+                <label for="ctTitleAccent">Título (dourado)</label>
+                <input type="text" id="ctTitleAccent" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="ctLead">Texto de Chamada</label>
+              <input type="text" id="ctLead" />
+            </div>
+            <div class="field-row-3">
+              <div class="field">
+                <label for="ctModalidade">Modalidade</label>
+                <input type="text" id="ctModalidade" />
+              </div>
+              <div class="field">
+                <label for="ctWhatsappDisplay">WhatsApp Exibido</label>
+                <input type="text" id="ctWhatsappDisplay" />
+              </div>
+              <div class="field">
+                <label for="ctEmail">E-mail</label>
+                <input type="email" id="ctEmail" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 9: EXPORTAR & PUBLICAR -->
+        <section class="admin-panel" id="tab-publicar">
+          <div class="admin-card">
+            <h2>Publicar Alterações para Todos os Visitantes</h2>
+            <p class="help-text">
+              Ao clicar em <strong>Salvar Alterações</strong>, tudo já fica visível na hora no seu navegador.
+              Para publicar essas mudanças no seu site online (GitHub Pages), baixe o arquivo <code>site-config.js</code> abaixo e substitua no repositório.
+            </p>
+            <div class="publish-actions">
+              <button type="button" class="btn-gold" id="btnDownloadConfigJs">Baixar site-config.js Atualizado</button>
+              <button type="button" class="btn-outline-gold" id="btnExportJson">Exportar Backup (.json)</button>
+              <label class="btn-outline-gold">
+                Importar Backup (.json)
+                <input type="file" id="importJsonFile" accept=".json,application/json" hidden />
+              </label>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+
+  <script src="site-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
