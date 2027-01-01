@@ -42,7 +42,15 @@ window.DEFAULT_SITE_CONFIG = {
     footerMeta: "Sigilo Absoluto / Estratégia Individualizada / Atuação Judicial e Extrajudicial"
   },
   marquee: {
-    title: "Referência jurídica e atuação com repercussão na grande imprensa nacional"
+    title: "Referência jurídica e atuação com repercussão na grande imprensa nacional",
+    logos: [
+      { id: "m-record-news", name: "Record News", iconType: "record-news", image: "" },
+      { id: "m-band", name: "Band", iconType: "band", image: "" },
+      { id: "m-cbn", name: "CBN", iconType: "cbn", image: "" },
+      { id: "m-r7", name: "R7", iconType: "r7", image: "" },
+      { id: "m-metropoles", name: "Metrópoles", iconType: "metropoles", image: "" },
+      { id: "m-globo", name: "Globo", iconType: "globo", image: "" }
+    ]
   },
   atuacao: {
     kicker: "Demandas Especializadas",
@@ -145,6 +153,16 @@ window.DEFAULT_SITE_CONFIG = {
     titleBefore: "Repercussão na Grande Imprensa e ",
     titleAccent: "Produção Jurídica",
     hint: "Clique sobre os registros para ampliar as matérias, entrevistas e publicações.",
+    floatingLogos: [
+      { id: "f-1", label: "TV Globo", iconType: "globo", image: "" },
+      { id: "f-2", label: "Record", iconType: "record", image: "" },
+      { id: "f-3", label: "LEO DIAS", iconType: "wordmark", image: "" },
+      { id: "f-4", label: "Band", iconType: "band", image: "" },
+      { id: "f-5", label: "TV Globo", iconType: "globo", image: "" },
+      { id: "f-6", label: "LEO DIAS", iconType: "wordmark", image: "" },
+      { id: "f-7", label: "Record", iconType: "record", image: "" },
+      { id: "f-8", label: "Band", iconType: "band", image: "" }
+    ],
     items: [
       {
         id: "record-tv",
