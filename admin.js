@@ -277,6 +277,145 @@ const renderImprensaItems = () => {
   });
 };
 
+const renderFloatingLogos = () => {
+  const wrap = document.getElementById("floatingLogosContainer");
+  if (!wrap) return;
+  if (!Array.isArray(config.imprensa.floatingLogos)) config.imprensa.floatingLogos = [];
+  wrap.innerHTML = "";
+  config.imprensa.floatingLogos.forEach((fl, idx) => {
+    const row = document.createElement("div");
+    row.className = "sub-item-card";
+    row.innerHTML = `
+      <div class="card-header-row">
+        <h3>Logo Flutuante #${idx + 1} — ${fl.label || "Sem nome"}</h3>
+        <button type="button" class="btn-ghost-danger btn-sm" data-rm-float="${idx}">Remover</button>
+      </div>
+      <div class="card-grid-2">
+        <div class="image-upload-box">
+          <div class="image-preview" style="height:96px;" data-fl-prev="${idx}"></div>
+          <div class="upload-controls">
+            <label class="btn-outline-gold btn-sm">
+              Enviar Logo (PNG/WEBP)
+              <input type="file" accept="image/*" hidden data-fl-up="${idx}" />
+            </label>
+            <button type="button" class="btn-ghost-danger btn-sm" data-fl-clr="${idx}">Usar Ícone Padrão</button>
+          </div>
+        </div>
+        <div class="stack-list">
+          <div class="field">
+            <label>Nome / Texto da Logo</label>
+            <input type="text" data-fl-k="label" value="${fl.label || ""}" />
+          </div>
+          <div class="field">
+            <label>Ícone Padrão (quando sem imagem)</label>
+            <select data-fl-k="iconType">
+              <option value="globo" ${fl.iconType === "globo" ? "selected" : ""}>TV Globo</option>
+              <option value="record" ${fl.iconType === "record" ? "selected" : ""}>Record</option>
+              <option value="band" ${fl.iconType === "band" ? "selected" : ""}>Band</option>
+              <option value="wordmark" ${fl.iconType === "wordmark" ? "selected" : ""}>Somente Texto (ex.: LEO DIAS)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    `;
+    const prev = row.querySelector(`[data-fl-prev="${idx}"]`);
+    setPreview(prev, fl.image, `Usando padrão (${fl.iconType || fl.label})`);
+
+    row.querySelector(`[data-fl-up="${idx}"]`).addEventListener("change", async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const url = await fileToDataUrl(f, 512);
+      config.imprensa.floatingLogos[idx].image = url;
+      setPreview(prev, url, "");
+    });
+    row.querySelector(`[data-fl-clr="${idx}"]`).addEventListener("click", () => {
+      config.imprensa.floatingLogos[idx].image = "";
+      setPreview(prev, "", `Usando padrão (${config.imprensa.floatingLogos[idx].iconType || "texto"})`);
+    });
+    row.querySelector(`[data-rm-float="${idx}"]`).addEventListener("click", () => {
+      config.imprensa.floatingLogos.splice(idx, 1);
+      renderFloatingLogos();
+    });
+    row.querySelectorAll("[data-fl-k]").forEach((inp) => {
+      inp.addEventListener("input", () => {
+        config.imprensa.floatingLogos[idx][inp.getAttribute("data-fl-k")] = inp.value;
+      });
+    });
+    wrap.appendChild(row);
+  });
+};
+
+const renderMarqueeLogos = () => {
+  const wrap = document.getElementById("marqueeLogosContainer");
+  if (!wrap) return;
+  if (!Array.isArray(config.marquee.logos)) config.marquee.logos = [];
+  wrap.innerHTML = "";
+  config.marquee.logos.forEach((ml, idx) => {
+    const row = document.createElement("div");
+    row.className = "sub-item-card";
+    row.innerHTML = `
+      <div class="card-header-row">
+        <h3>Logo da Faixa #${idx + 1} — ${ml.name || "Nova Logo"}</h3>
+        <button type="button" class="btn-ghost-danger btn-sm" data-rm-mq="${idx}">Remover</button>
+      </div>
+      <div class="card-grid-2">
+        <div class="image-upload-box">
+          <div class="image-preview" style="height:96px;" data-mq-prev="${idx}"></div>
+          <div class="upload-controls">
+            <label class="btn-outline-gold btn-sm">
+              Enviar Logo (PNG/WEBP)
+              <input type="file" accept="image/*" hidden data-mq-up="${idx}" />
+            </label>
+            <button type="button" class="btn-ghost-danger btn-sm" data-mq-clr="${idx}">Usar Padrão</button>
+          </div>
+        </div>
+        <div class="stack-list">
+          <div class="field">
+            <label>Nome do Veículo</label>
+            <input type="text" data-mq-k="name" value="${ml.name || ""}" />
+          </div>
+          <div class="field">
+            <label>Ícone Padrão (quando sem imagem)</label>
+            <select data-mq-k="iconType">
+              <option value="record-news" ${ml.iconType === "record-news" ? "selected" : ""}>Record News</option>
+              <option value="band" ${ml.iconType === "band" ? "selected" : ""}>Band</option>
+              <option value="cbn" ${ml.iconType === "cbn" ? "selected" : ""}>CBN</option>
+              <option value="r7" ${ml.iconType === "r7" ? "selected" : ""}>R7</option>
+              <option value="metropoles" ${ml.iconType === "metropoles" ? "selected" : ""}>Metrópoles</option>
+              <option value="globo" ${ml.iconType === "globo" ? "selected" : ""}>Globo</option>
+              <option value="wordmark" ${ml.iconType === "wordmark" ? "selected" : ""}>Somente Texto</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    `;
+    const prev = row.querySelector(`[data-mq-prev="${idx}"]`);
+    setPreview(prev, ml.image, `Usando padrão (${ml.iconType || ml.name})`);
+
+    row.querySelector(`[data-mq-up="${idx}"]`).addEventListener("change", async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const url = await fileToDataUrl(f, 512);
+      config.marquee.logos[idx].image = url;
+      setPreview(prev, url, "");
+    });
+    row.querySelector(`[data-mq-clr="${idx}"]`).addEventListener("click", () => {
+      config.marquee.logos[idx].image = "";
+      setPreview(prev, "", `Usando padrão (${config.marquee.logos[idx].iconType || "texto"})`);
+    });
+    row.querySelector(`[data-rm-mq="${idx}"]`).addEventListener("click", () => {
+      config.marquee.logos.splice(idx, 1);
+      renderMarqueeLogos();
+    });
+    row.querySelectorAll("[data-mq-k]").forEach((inp) => {
+      inp.addEventListener("input", () => {
+        config.marquee.logos[idx][inp.getAttribute("data-mq-k")] = inp.value;
+      });
+    });
+    wrap.appendChild(row);
+  });
+};
+
 const renderAtendimentoSteps = () => {
   const wrap = document.getElementById("atdStepsContainer");
   if (!wrap) return;
@@ -364,6 +503,8 @@ const populateForm = () => {
   document.getElementById("impTitleBefore").value = config.imprensa.titleBefore || "";
   document.getElementById("impTitleAccent").value = config.imprensa.titleAccent || "";
   renderImprensaItems();
+  renderFloatingLogos();
+  renderMarqueeLogos();
 
   // Atendimento & Contato
   document.getElementById("atdKicker").value = config.atendimento.kicker || "";
@@ -446,6 +587,28 @@ document.getElementById("btnAddPress")?.addEventListener("click", () => {
     placeholderLabel: "Foto / Print"
   });
   renderImprensaItems();
+});
+
+document.getElementById("btnAddFloatingLogo")?.addEventListener("click", () => {
+  if (!Array.isArray(config.imprensa.floatingLogos)) config.imprensa.floatingLogos = [];
+  config.imprensa.floatingLogos.push({
+    id: `float-${Date.now()}`,
+    label: "Novo Veículo",
+    iconType: "wordmark",
+    image: ""
+  });
+  renderFloatingLogos();
+});
+
+document.getElementById("btnAddMarqueeLogo")?.addEventListener("click", () => {
+  if (!Array.isArray(config.marquee.logos)) config.marquee.logos = [];
+  config.marquee.logos.push({
+    id: `mq-${Date.now()}`,
+    name: "Novo Veículo",
+    iconType: "wordmark",
+    image: ""
+  });
+  renderMarqueeLogos();
 });
 
 const collectStaticFields = () => {
