@@ -162,48 +162,44 @@ const applyPressLogos = (cfg) => {
   const customFloats = Array.isArray(cfg?.imprensa?.floatingLogos)
     ? cfg.imprensa.floatingLogos.filter((fl) => fl.image)
     : [];
-  const hasCustomMarquee =
-    Array.isArray(cfg?.marquee?.logos) && cfg.marquee.logos.some((l) => l.image);
+  const customMarquee = Array.isArray(cfg?.marquee?.logos)
+    ? cfg.marquee.logos.filter((l) => l.image)
+    : [];
 
-  const marqueeSource =
-    !hasCustomMarquee && customFloats.length
-      ? customFloats.map((fl, i) => ({
-          id: fl.id || `auto-mq-${i}`,
-          name: fl.label || `Imprensa ${i + 1}`,
-          iconType: fl.iconType || "wordmark",
-          image: fl.image
-        }))
-      : cfg?.marquee?.logos || [];
+  const marqueeSource = customMarquee.length
+    ? customMarquee
+    : customFloats.map((fl, i) => ({
+        id: fl.id || `auto-mq-${i}`,
+        name: fl.label || `Imprensa ${i + 1}`,
+        image: fl.image
+      }));
 
-  if (track && marqueeSource.length) {
-    const groupHtml = marqueeSource
-      .map((l) => {
-        const inner = l.image
-          ? `<img src="${escapeHtml(l.image)}" alt="${escapeHtml(l.name)}" class="press-logo-img" />`
-          : MARQUEE_SVG_ICONS[l.iconType] || `<span class="float-wordmark">${escapeHtml(l.name)}</span>`;
-        return `<div class="press-logo" aria-label="${escapeHtml(l.name)}">${inner}</div>`;
-      })
-      .join("");
-    track.innerHTML = `<div class="marquee-group">${groupHtml}</div><div class="marquee-group" aria-hidden="true">${groupHtml}</div>`;
+  if (track) {
+    if (marqueeSource.length) {
+      const groupHtml = marqueeSource
+        .map(
+          (l) =>
+            `<div class="press-logo" aria-label="${escapeHtml(l.name)}"><img src="${escapeHtml(l.image)}" alt="${escapeHtml(l.name)}" class="press-logo-img" /></div>`
+        )
+        .join("");
+      track.innerHTML = `<div class="marquee-group">${groupHtml}</div><div class="marquee-group" aria-hidden="true">${groupHtml}</div>`;
+    } else {
+      track.innerHTML = "";
+    }
   }
 
   const floatLayer = document.querySelector("#imprensa .press-floating-layer");
-  if (floatLayer && Array.isArray(cfg?.imprensa?.floatingLogos)) {
-    const visibleFloats = customFloats.length ? customFloats : cfg.imprensa.floatingLogos;
-    floatLayer.innerHTML = visibleFloats
-      .map((fl, idx) => {
-        const posClass = `float-pos-${(idx % 8) + 1}`;
-        if (fl.image) {
-          return `<div class="float-badge ${posClass}"><img src="${escapeHtml(fl.image)}" alt="${escapeHtml(fl.label)}" class="float-badge-img" />${fl.label ? `<span>${escapeHtml(fl.label)}</span>` : ""}</div>`;
-        }
-        const icon = FLOAT_SVG_ICONS[fl.iconType] || "";
-        const labelHtml =
-          fl.iconType === "wordmark" || !icon
-            ? `<span class="float-wordmark">${escapeHtml(fl.label)}</span>`
-            : `<span>${escapeHtml(fl.label)}</span>`;
-        return `<div class="float-badge ${posClass}">${icon}${labelHtml}</div>`;
-      })
-      .join("");
+  if (floatLayer) {
+    if (customFloats.length) {
+      floatLayer.innerHTML = customFloats
+        .map((fl, idx) => {
+          const posClass = `float-pos-${(idx % 8) + 1}`;
+          return `<div class="float-badge ${posClass}"><img src="${escapeHtml(fl.image)}" alt="${escapeHtml(fl.label || "Imprensa")}" class="float-badge-img" /></div>`;
+        })
+        .join("");
+    } else {
+      floatLayer.innerHTML = "";
+    }
   }
 };
 
