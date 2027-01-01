@@ -176,7 +176,11 @@ const applyPressLogos = (cfg) => {
 
   if (track) {
     if (marqueeSource.length) {
-      const groupHtml = marqueeSource
+      let repeated = [...marqueeSource];
+      while (repeated.length < 8) {
+        repeated = repeated.concat(marqueeSource);
+      }
+      const groupHtml = repeated
         .map(
           (l) =>
             `<div class="press-logo" aria-label="${escapeHtml(l.name)}"><img src="${escapeHtml(l.image)}" alt="${escapeHtml(l.name)}" class="press-logo-img" /></div>`
