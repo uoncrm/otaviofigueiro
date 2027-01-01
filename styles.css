@@ -688,10 +688,11 @@ img {
 }
 
 .float-badge-img {
-  height: 22px;
+  height: 36px;
   width: auto;
-  max-width: 110px;
+  max-width: 140px;
   object-fit: contain;
+  display: block;
 }
 
 @keyframes press-marquee-left {
@@ -1286,19 +1287,12 @@ img {
   position: absolute;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 9px 16px;
-  border: 1px solid rgba(224, 185, 101, 0.34);
-  background-color: rgba(12, 12, 11, 0.84);
-  backdrop-filter: blur(8px);
-  color: rgba(224, 185, 101, 0.82);
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
   white-space: nowrap;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
 }
 
 .float-wordmark {
