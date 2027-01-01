@@ -44,17 +44,18 @@ const syncFromSupabase = async () => {
     const rows = await res.json();
     if (Array.isArray(rows) && rows[0]?.config && Object.keys(rows[0].config).length) {
       const merged = deepMerge(window.DEFAULT_SITE_CONFIG || {}, rows[0].config);
-      localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(merged));
-      if (JSON.stringify(merged) !== JSON.stringify(siteConfig)) {
-        siteConfig = merged;
-        window.location.reload();
+      try {
+        localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(merged));
+      } catch {
+        // Ignora limite de localStorage se houver muitas imagens
       }
+      siteConfig = merged;
+      applyPressLogos(siteConfig);
     }
   } catch {
     // Fallback silencioso para localStorage/padrão
   }
 };
-syncFromSupabase();
 
 const escapeHtml = (str) =>
   String(str ?? "")
@@ -156,13 +157,10 @@ const MARQUEE_SVG_ICONS = {
   globo: `<svg viewBox="0 0 48 48" height="32" fill="currentColor" aria-hidden="true"><circle cx="24" cy="24" r="20"/><rect x="11" y="14" width="26" height="20" rx="5" fill="#070707"/><circle cx="24" cy="24" r="6.2" fill="currentColor"/></svg>`
 };
 
-if (siteConfig.marquee) {
-  const pressTitle = document.querySelector(".press-title");
-  if (pressTitle && siteConfig.marquee.title) pressTitle.textContent = siteConfig.marquee.title;
-
+const applyPressLogos = (cfg) => {
   const track = document.querySelector(".marquee-track");
-  if (track && Array.isArray(siteConfig.marquee.logos) && siteConfig.marquee.logos.length) {
-    const groupHtml = siteConfig.marquee.logos
+  if (track && Array.isArray(cfg?.marquee?.logos) && cfg.marquee.logos.length) {
+    const groupHtml = cfg.marquee.logos
       .map((l) => {
         const inner = l.image
           ? `<img src="${escapeHtml(l.image)}" alt="${escapeHtml(l.name)}" class="press-logo-img" />`
@@ -172,7 +170,33 @@ if (siteConfig.marquee) {
       .join("");
     track.innerHTML = `<div class="marquee-group">${groupHtml}</div><div class="marquee-group" aria-hidden="true">${groupHtml}</div>`;
   }
+
+  const floatLayer = document.querySelector("#imprensa .press-floating-layer");
+  if (floatLayer && Array.isArray(cfg?.imprensa?.floatingLogos)) {
+    floatLayer.innerHTML = cfg.imprensa.floatingLogos
+      .map((fl, idx) => {
+        const posClass = `float-pos-${(idx % 8) + 1}`;
+        if (fl.image) {
+          return `<div class="float-badge ${posClass}"><img src="${escapeHtml(fl.image)}" alt="${escapeHtml(fl.label)}" class="float-badge-img" />${fl.label ? `<span>${escapeHtml(fl.label)}</span>` : ""}</div>`;
+        }
+        const icon = FLOAT_SVG_ICONS[fl.iconType] || "";
+        const labelHtml =
+          fl.iconType === "wordmark" || !icon
+            ? `<span class="float-wordmark">${escapeHtml(fl.label)}</span>`
+            : `<span>${escapeHtml(fl.label)}</span>`;
+        return `<div class="float-badge ${posClass}">${icon}${labelHtml}</div>`;
+      })
+      .join("");
+  }
+};
+
+if (siteConfig.marquee) {
+  const pressTitle = document.querySelector(".press-title");
+  if (pressTitle && siteConfig.marquee.title) pressTitle.textContent = siteConfig.marquee.title;
 }
+
+applyPressLogos(siteConfig);
+syncFromSupabase();
 
 // 5. Demandas Especializadas (#atuacao)
 const assuntoSelect = document.getElementById("assunto");
