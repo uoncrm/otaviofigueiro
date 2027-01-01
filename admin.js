@@ -600,6 +600,18 @@ document.getElementById("btnAddFloatingLogo")?.addEventListener("click", () => {
   renderFloatingLogos();
 });
 
+document.getElementById("btnSyncFloatToMarquee")?.addEventListener("click", () => {
+  if (!Array.isArray(config.imprensa.floatingLogos)) return;
+  config.marquee.logos = config.imprensa.floatingLogos.map((fl, i) => ({
+    id: `mq-sync-${i}-${Date.now()}`,
+    name: fl.label || `Logo ${i + 1}`,
+    iconType: fl.iconType || "wordmark",
+    image: fl.image || ""
+  }));
+  renderMarqueeLogos();
+  showToast("Logos flutuantes copiadas para a Faixa Deslizante! Clique em Salvar Alterações.");
+});
+
 document.getElementById("btnAddMarqueeLogo")?.addEventListener("click", () => {
   if (!Array.isArray(config.marquee.logos)) config.marquee.logos = [];
   config.marquee.logos.push({
